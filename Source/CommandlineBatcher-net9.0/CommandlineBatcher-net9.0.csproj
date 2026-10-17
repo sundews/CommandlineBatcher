@@ -1,0 +1,28 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <RuntimeVersion>9</RuntimeVersion>
+    <TargetFramework>net$(RuntimeVersion).0</TargetFramework>
+    <PackAsTool>true</PackAsTool>
+    <AssemblyName>CommandlineBatcher</AssemblyName>
+    <ToolCommandName>cb</ToolCommandName>
+    <Description>Execute batches of multiple commands in a single command line.</Description>
+    <Version>$(RuntimeVersion).$(Version)</Version>
+    <SppForceVersion>$(RuntimeVersion).$(GlobalVersion)</SppForceVersion>
+    <SppForceVersion Condition="'$(GlobalVersionRelease)' != ''">$(SppForceVersion)-$(GlobalVersionRelease)</SppForceVersion>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Sundew.Base.Memory" />
+    <PackageReference Include="Sundew.Base.Text" />
+    <PackageReference Include="Sundew.CommandLine" />
+    <PackageReference Include="Sundew.DiscriminatedUnions"/>
+  </ItemGroup>
+
+  <ItemGroup>
+    <Compile Include="..\CommandlineBatcher\**\*.cs" />
+    <Compile Remove="..\CommandlineBatcher\obj\**" />
+    <Compile Remove="..\CommandlineBatcher\bin\**" />
+  </ItemGroup>
+</Project>

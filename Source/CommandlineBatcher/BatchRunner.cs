@@ -79,7 +79,7 @@ public class BatchRunner
             }
         }
 
-        if (batches.IsEmpty())
+        if (batches.IsEmpty)
         {
             batches.Add(new Values(EmptyBatchValue));
         }
@@ -220,11 +220,9 @@ public class BatchRunner
     {
         const string separator = ", ";
         var result = NamedFormatString.Format(CultureInfo.CurrentCulture, logFormat, NamedValues, arguments);
-        return result switch
-        {
-            StringFormatted stringFormatted => (stringFormatted.Result, true),
-            FormatContainedUnknownNames formatContainedUnknownNames => (new StringBuilder(UnknownNames).AppendItems(formatContainedUnknownNames.Names, (builder, name) => builder.Append(name), separator).ToString(), false),
-            ArgumentsContainedNullValues argumentsContainedNullValues => (new StringBuilder(IndicesContainedNullValues).AppendItems(argumentsContainedNullValues.NullArguments, (builder, namedIndex) => builder.Append($"{namedIndex.Name}({namedIndex.Index})"), separator).ToString(), false),
-        };
+        return result.Evaluate(success => (success.Result, true),
+            names => (
+                new StringBuilder(UnknownNames)
+                    .AppendItems(names.Names, (builder, name) => builder.Append(name), separator).ToString(), false));
     }
 }

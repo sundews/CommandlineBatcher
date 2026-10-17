@@ -5,30 +5,30 @@
 // </copyright>
 // --------------------------------------------------------------------------------------------------------------------
 
-namespace CommandlineBatcher.Tests.Internal;
+namespace CommandlineBatcher.Development.Tests.Internal;
 
+using AwesomeAssertions;
 using CommandlineBatcher.Internal;
-using FluentAssertions;
 using Moq;
-using Xunit;
+using TUnit.Core;
 
 public class ConditionEvaluatorTests
 {
-    [Theory]
-    [InlineData("lhs=={0}", "lhs", true)]
-    [InlineData("lhs=={0}", "rhs", false)]
-    [InlineData("lhs == {0}", "lhs", true)]
-    [InlineData("lhs == {0}", "rhs", false)]
-    [InlineData("lhs =={0}", "lhs", true)]
-    [InlineData("lhs =={0}", "rhs", false)]
-    [InlineData("lhs with space =={0}", "lhs with space", true)]
-    [InlineData("lhs with space =={0}", "rhs with space", false)]
-    [InlineData("lhs with space !={0}", "lhs with space", false)]
-    [InlineData("lhs with space     =={0}", "lhs with space    ", true)]
-    [InlineData("CI:LHS=={0}", "lhs", true)]
-    [InlineData("CI:LHS!={0}", "lhs", false)]
-    [InlineData("CI:I have LHS in me><{0}", "lhs", true)]
-    [InlineData("CI:I have LHS in me >< {0}", "lhs", true)]
+    [Test]
+    [Arguments("lhs=={0}", "lhs", true)]
+    [Arguments("lhs=={0}", "rhs", false)]
+    [Arguments("lhs == {0}", "lhs", true)]
+    [Arguments("lhs == {0}", "rhs", false)]
+    [Arguments("lhs =={0}", "lhs", true)]
+    [Arguments("lhs =={0}", "rhs", false)]
+    [Arguments("lhs with space =={0}", "lhs with space", true)]
+    [Arguments("lhs with space =={0}", "rhs with space", false)]
+    [Arguments("lhs with space !={0}", "lhs with space", false)]
+    [Arguments("lhs with space     =={0}", "lhs with space    ", true)]
+    [Arguments("CI:LHS=={0}", "lhs", true)]
+    [Arguments("CI:LHS!={0}", "lhs", false)]
+    [Arguments("CI:I have LHS in me><{0}", "lhs", true)]
+    [Arguments("CI:I have LHS in me >< {0}", "lhs", true)]
     public void Evaluate_Then_ResultShouldBeExpectedResult(string condition, string value, bool expectedResult)
     {
         var testee = new ConditionEvaluator(New.Mock<IConditionEvaluatorReporter>());

@@ -1,0 +1,39 @@
+<Solution>
+  <Configurations>
+    <BuildType Name="Debug" />
+    <BuildType Name="DebugNoSelfVersioning" />
+    <BuildType Name="Release" />
+  </Configurations>
+  <Folder Name="/Build/">
+    <File Path="../.github/workflows/dotnet.yml" />
+    <File Path="../README.md" />
+    <File Path="Build/stylecop.json" />
+    <File Path="Directory.Build.props" />
+    <File Path="Directory.Build.targets" />
+    <File Path="Directory.Packages.props" />
+    <File Path="global.json" />
+  </Folder>
+  <Folder Name="/Build/Development/">
+    <File Path="Build/Development/stylecop.json" />
+  </Folder>
+  <Folder Name="/Runtimes/">
+    <Project Path="CommandlineBatcher-net6.0/CommandlineBatcher-net6.0.csproj">
+      <BuildType Solution="DebugNoSelfVersioning|*" Project="Debug" />
+    </Project>
+    <Project Path="CommandlineBatcher-net7.0/CommandlineBatcher-net7.0.csproj">
+      <BuildType Solution="DebugNoSelfVersioning|*" Project="Debug" />
+    </Project>
+    <Project Path="CommandlineBatcher-net8.0/CommandlineBatcher-net8.0.csproj">
+      <BuildType Solution="DebugNoSelfVersioning|*" Project="Debug" />
+    </Project>
+    <Project Path="CommandlineBatcher-net9.0/CommandlineBatcher-net9.0.csproj">
+      <BuildType Solution="DebugNoSelfVersioning|*" Project="Debug" />
+    </Project>
+  </Folder>
+  <Project Path="CommandlineBatcher.Tests/CommandlineBatcher.Development.Tests.csproj">
+    <BuildType Solution="DebugNoSelfVersioning|*" Project="Debug" />
+  </Project>
+  <Project Path="CommandlineBatcher/CommandlineBatcher.csproj">
+    <BuildType Solution="DebugNoSelfVersioning|*" Project="Debug" />
+  </Project>
+</Solution>

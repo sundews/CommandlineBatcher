@@ -5,7 +5,7 @@
 // </copyright>
 // --------------------------------------------------------------------------------------------------------------------
 
-namespace CommandlineBatcher.Tests;
+namespace CommandlineBatcher.Development.Tests;
 
 using System;
 using System.Collections.Generic;
@@ -13,12 +13,12 @@ using System.Diagnostics;
 using System.IO;
 using System.Text;
 using System.Threading.Tasks;
+using AwesomeAssertions;
 using CommandlineBatcher.Diagnostics;
 using CommandlineBatcher.Internal;
-using FluentAssertions;
 using Moq;
 using Sundew.Base.Text;
-using Xunit;
+using TUnit.Core;
 
 public class BatchRunnerTests
 {
@@ -34,11 +34,11 @@ public class BatchRunnerTests
         this.fileSystem.Setup(x => x.FileExists(It.IsAny<string>())).Returns(true);
     }
 
-    [Fact]
+    [Test]
     public async Task RunAsync_Then_ResultShouldContainExpectedProcesses()
     {
         var expected = new[] { MockTag("1.0.1", "Sundew.CommandLine"), MockPush("1.0.1", "Sundew.CommandLine"), MockTag("2.0.1", "Sundew.Base"), MockPush("2.0.1", "Sundew.Base") };
-        processRunner.Setup(x => x.Run(It.IsAny<ProcessStartInfo>())).Returns<ProcessStartInfo>(
+        this.processRunner.Setup(x => x.Run(It.IsAny<ProcessStartInfo>())).Returns<ProcessStartInfo>(
             psi =>
             {
                 var process = New.Mock<IProcess>();
@@ -47,7 +47,7 @@ public class BatchRunnerTests
                 return process;
             });
 
-        var result = await testee.RunAsync(
+        var result = await this.testee.RunAsync(
             new BatchArguments(
                 new List<Command> { new("git", @"tag {0}-{1} -a -m ""Released {1} {0}"""), new("git", "push {0}-{1}") },
                 BatchSeparation.CommandLine,
@@ -57,10 +57,10 @@ public class BatchRunnerTests
         result.Should().Equal(expected, (p1, p2) => p1.StartInfo.FileName == p2.StartInfo.FileName && p1.StartInfo.Arguments == p2.StartInfo.Arguments);
     }
 
-    [Fact]
+    [Test]
     public async Task RunAsync_When_OutputtingToFile_Then_ExpectedTextShouldBeAppended()
     {
-        processRunner.Setup(x => x.Run(It.IsAny<ProcessStartInfo>())).Returns<ProcessStartInfo>(
+        this.processRunner.Setup(x => x.Run(It.IsAny<ProcessStartInfo>())).Returns<ProcessStartInfo>(
             psi =>
             {
                 var process = New.Mock<IProcess>();
@@ -69,7 +69,7 @@ public class BatchRunnerTests
                 return process;
             });
 
-        var result = await testee.RunAsync(
+        var result = await this.testee.RunAsync(
             new BatchArguments(
                 new List<Command> { new(">> file.txt", @"Version={0}, Package={1} ""Package={1} Version={0}""{NL}") },
                 BatchSeparation.CommandLine,
@@ -82,7 +82,7 @@ public class BatchRunnerTests
         this.fileSystem.Verify(x => x.AppendAllText(ExpectedFile, $"Version=2.0.1, Package=Sundew.Base \"Package=Sundew.Base Version=2.0.1\"{Strings.NewLine}", It.Is<Encoding>(value => value.BodyName == Encoding.UTF8.BodyName)), Times.Once);
     }
 
-    [Fact]
+    [Test]
     public async Task RunAsync_WhenUsingBatchFiles_Then_ResultShouldContainExpectedProcesses()
     {
         var anyBatchFile = @"c:\temp\AnyFiles.txt";
@@ -90,7 +90,7 @@ public class BatchRunnerTests
         this.fileSystem.Setup(x => x.ReadAllText(anyBatchFile)).Returns(@"1.0.1|Sundew.CommandLine
 2.0.1|Sundew.Base
 ");
-        processRunner.Setup(x => x.Run(It.IsAny<ProcessStartInfo>())).Returns<ProcessStartInfo>(
+        this.processRunner.Setup(x => x.Run(It.IsAny<ProcessStartInfo>())).Returns<ProcessStartInfo>(
             psi =>
             {
                 var process = New.Mock<IProcess>();
@@ -99,7 +99,7 @@ public class BatchRunnerTests
                 return process;
             });
 
-        var result = await testee.RunAsync(
+        var result = await this.testee.RunAsync(
             new BatchArguments(
                 new List<Command> { new("git", @"tag {0}-{1} -a -m ""Released {1} {0}"""), new("git", "push {0}-{1}") },
                 BatchSeparation.NewLine,
