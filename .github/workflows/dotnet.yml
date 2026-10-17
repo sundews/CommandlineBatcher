@@ -17,7 +17,7 @@ jobs:
     runs-on: ubuntu-latest
     env:
       solutionDir: ./Source
-      solutionFileName: Sundew.CommandlineBatcher.slnx
+      solutionFileName: CommandlineBatcher.slnx
       solutionPath: ./Source/CommandlineBatcher.slnx
       versioningProjectPath: ./Source/CommandlineBatcher/CommandlineBatcher.csproj
       repository: 'https://sundew-dev:${{ secrets.SUNDEW_DEV_TOKEN }}@github.com/sundews/CommandlineBatcher.git'
