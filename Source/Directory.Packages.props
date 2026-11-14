@@ -5,18 +5,18 @@
   <ItemGroup>
     <PackageVersion Include="AwesomeAssertions" Version="9.6.0" />
     <PackageVersion Include="coverlet.collector" Version="10.1.0" />
-    <PackageVersion Include="Microsoft.NET.Test.Sdk" Version="18.11.0" />
-    <PackageVersion Include="PolySharp" Version="1.15.0" />
+    <PackageVersion Include="Microsoft.NET.Test.Sdk" Version="18.12.0" />
+    <PackageVersion Include="PolySharp" Version="1.17.0" />
     <PackageVersion Include="Sundew.Base.Memory" Version="17.0.0" />
     <PackageVersion Include="Sundew.Base.Text" Version="17.0.0" />
     <PackageVersion Include="Sundew.CommandLine" Version="10.0.18" />
     <PackageVersion Include="Sundew.DiscriminatedUnions" Version="6.0.4" />
     <PackageVersion Include="Sundew.Packaging.Publish" Version="10.0.14" />
     <PackageVersion Include="TransparentMoq" Version="4.20.70.2" />
-    <PackageVersion Include="TUnit" Version="1.75.0" />
-    <PackageVersion Include="TUnit.Core" Version="1.12.111" />
-    <PackageVersion Include="TUnit.Engine" Version="1.12.111" />
+    <PackageVersion Include="TUnit" Version="1.83.8" />
+    <PackageVersion Include="TUnit.Core" Version="1.83.8" />
+    <PackageVersion Include="TUnit.Engine" Version="1.83.8" />
     <PackageVersion Include="xunit" Version="2.9.3" />
-    <PackageVersion Include="xunit.runner.visualstudio" Version="3.1.5" />
+    <PackageVersion Include="xunit.runner.visualstudio" Version="4.0.1" />
   </ItemGroup>
 </Project>

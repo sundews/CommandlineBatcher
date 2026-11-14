@@ -29,6 +29,9 @@
     <Project Path="CommandlineBatcher-net9.0/CommandlineBatcher-net9.0.csproj">
       <BuildType Solution="DebugNoSelfVersioning|*" Project="Debug" />
     </Project>
+    <Project Path="CommandlineBatcher-net10.0/CommandlineBatcher-net10.0.csproj">
+      <BuildType Solution="DebugNoSelfVersioning|*" Project="Debug" />
+    </Project>
   </Folder>
   <Project Path="CommandlineBatcher.Tests/CommandlineBatcher.Development.Tests.csproj">
     <BuildType Solution="DebugNoSelfVersioning|*" Project="Debug" />
