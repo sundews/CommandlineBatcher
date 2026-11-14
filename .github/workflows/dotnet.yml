@@ -22,7 +22,7 @@ jobs:
       solutionDir: ./Source
       solutionFileName: CommandlineBatcher.slnx
       solutionPath: ./Source/CommandlineBatcher.slnx
-      versioningProjectPath: ./Source/CommandlineBatcher/CommandlineBatcher.csproj
+      versioningProjectPath: ./Source/CommandlineBatcher-net10.0/CommandlineBatcher-net10.0.csproj
       repository: 'https://sundew-dev:${{ secrets.SUNDEW_DEV_TOKEN }}@github.com/sundews/CommandlineBatcher.git'
       source: 'https://api.nuget.org/v3/index.json'
       dev-source: 'https://www.myget.org/F/sundew-dev/api/v2/package'
