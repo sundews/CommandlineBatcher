@@ -4,16 +4,16 @@
   </PropertyGroup>
   <ItemGroup>
     <PackageVersion Include="AwesomeAssertions" Version="9.6.0" />
-    <PackageVersion Include="coverlet.collector" Version="10.1.0" />
+    <PackageVersion Include="coverlet.collector" Version="10.1.1" />
     <PackageVersion Include="Microsoft.NET.Test.Sdk" Version="18.12.0" />
     <PackageVersion Include="PolySharp" Version="1.17.1" />
-    <PackageVersion Include="Sundew.Base.Memory" Version="17.0.0" />
-    <PackageVersion Include="Sundew.Base.Text" Version="17.0.0" />
-    <PackageVersion Include="Sundew.CommandLine" Version="10.0.18" />
-    <PackageVersion Include="Sundew.DiscriminatedUnions" Version="6.0.4" />
-    <PackageVersion Include="Sundew.Packaging.Publish" Version="10.0.15" />
+    <PackageVersion Include="Sundew.Base.Memory" Version="18.0.0" />
+    <PackageVersion Include="Sundew.Base.Text" Version="18.0.0" />
+    <PackageVersion Include="Sundew.CommandLine" Version="10.0.19" />
+    <PackageVersion Include="Sundew.DiscriminatedUnions" Version="7.0.0" />
+    <PackageVersion Include="Sundew.Packaging.Publish" Version="10.0.17" />
     <PackageVersion Include="TransparentMoq" Version="4.20.70.2" />
-    <PackageVersion Include="TUnit" Version="1.84.0" />
+    <PackageVersion Include="TUnit" Version="1.87.12" />
     <PackageVersion Include="TUnit.Core" Version="1.84.0" />
     <PackageVersion Include="TUnit.Engine" Version="1.84.0" />
     <PackageVersion Include="xunit" Version="2.9.3" />
