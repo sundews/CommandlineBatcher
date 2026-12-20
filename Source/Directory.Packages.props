@@ -9,9 +9,9 @@
     <PackageVersion Include="PolySharp" Version="1.17.1" />
     <PackageVersion Include="Sundew.Base.Memory" Version="19.0.0" />
     <PackageVersion Include="Sundew.Base.Text" Version="19.0.0" />
-    <PackageVersion Include="Sundew.CommandLine" Version="10.0.21" />
+    <PackageVersion Include="Sundew.CommandLine" Version="10.0.22" />
     <PackageVersion Include="Sundew.DiscriminatedUnions" Version="7.0.1" />
-    <PackageVersion Include="Sundew.Packaging.Publish" Version="10.0.18" />
+    <PackageVersion Include="Sundew.Packaging.Publish" Version="10.0.19" />
     <PackageVersion Include="TransparentMoq" Version="4.20.70.2" />
     <PackageVersion Include="TUnit" Version="1.87.12" />
     <PackageVersion Include="TUnit.Core" Version="1.84.0" />
